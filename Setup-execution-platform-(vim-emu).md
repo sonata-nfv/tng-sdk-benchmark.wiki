@@ -102,10 +102,37 @@ Done!
 
 ## Configuration
 
-TODO How to configure tng-bench to use the target platform.
+The `tng-sdk-benchmark` tool on Machine 1 now needs to know where it can find our freshly installed execution platform. To achieve this, go to the `tng-sdk-benchmark` folder and modify the `[config.yml](https://github.com/sonata-nfv/tng-sdk-benchmark/blob/master/config.yml)` as follows:
+
+```yaml
+#
+# tng-sdk-benchmark configuration file
+#
+---
+# list of target platform for bench. execution
+targets:
+  - name: default
+    description: "vim-emu on machine 2"
+    pdriver: vimemu  # type of target (vimemu, osm)
+    pdriver_config:
+      host: <HOST_OR_IP_OF_MACHINE_2>  # <-- change here
+      emusrv_port: 4999
+      llcm_port: 5000
+      docker_port: 4998
+```
 
 ## Usage and Test
 
-TODO small usage example
+Finally you can run a first benchmarking experiment which is shipped as an example together with `tng-sdk-benchmark`. To do so, run the following command on Machine 1:
+
+```sh
+# on Machine 1 (in tng-sdk-benchmark/) do:
+tng-bench -p examples/peds/ped_suricata_tp_small.yml
+```
+
+The terminal output should look like this:
+```
+aaaa
+```
 
 ## FAQ
