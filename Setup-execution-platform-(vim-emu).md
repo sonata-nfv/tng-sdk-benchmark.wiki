@@ -153,29 +153,29 @@ The terminal output should look like this:
 Generated packages for 1 experiments with 1 configurations.
 Total time: 1.6818
 --------------------------------------------------------------------------------
-2018-11-28 19:59:45 mapupb.local tngbench.tngsdk.benchmark.executor[7793] INFO Initialized executor with 1 experiments and [1] configs
-2018-11-28 19:59:45 mapupb.local tngbench.tngsdk.benchmark.pdriver.vimemu[7793] INFO Initialized VimEmuDriver with {'host': '172.0.0.120', 'emusrv_port': 4999, 'llcm_port': 5000, 'docker_port': 4998}
-2018-11-28 19:59:45 mapupb.local tngbench.tngsdk.benchmark.executor[7793] INFO Preparing target platforms
-2018-11-28 19:59:45 mapupb.local tngbench.tngsdk.benchmark.executor[7793] INFO Executing experiments
-2018-11-28 19:59:45 mapupb.local tngbench.tngsdk.benchmark.executor[7793] INFO Setting up 'ExperimentConfiguration(service_throughput_00000)'
-2018-11-28 19:59:45 mapupb.local tngbench.tngsdk.benchmark.pdriver.vimemu.emuc[7793] INFO Waiting for emulator LLCM ... 0/60
-2018-11-28 19:59:47 mapupb.local tngbench.tngsdk.benchmark.pdriver.vimemu.emuc[7793] INFO Waiting for emulator LLCM ... 1/60
-2018-11-28 19:59:49 mapupb.local tngbench.tngsdk.benchmark.pdriver.vimemu.emuc[7793] INFO Waiting for emulator LLCM ... 2/60
-2018-11-28 19:59:49 mapupb.local tngbench.tngsdk.benchmark.pdriver.vimemu.emuc[7793] INFO Emulator LLCM ready
-2018-11-28 19:59:49 mapupb.local tngbench.tngsdk.benchmark.pdriver.vimemu.emuc[7793] INFO On-boarding to LLCM: /var/folders/yx/lvxqrl7j7954pkz6mmsh72br0000gn/T/tmp8uyzaiss/gen_pkgs/service_throughput_00000.tgo
-2018-11-28 19:59:50 mapupb.local tngbench.tngsdk.benchmark.pdriver.vimemu.emuc[7793] INFO Instantiating NS: f709c4df-1e5d-4a2b-96f2-b3cc3426b2b6
-2018-11-28 19:59:53 mapupb.local tngbench.tngsdk.benchmark.pdriver.vimemu[7793] INFO Instantiated service: 71ae0af6-8167-4ea3-8d80-28bdfb2d8000
-2018-11-28 19:59:53 mapupb.local tngbench.tngsdk.benchmark.executor[7793] INFO Executing 'ExperimentConfiguration(service_throughput_00000)'
-2018-11-28 20:00:01 mapupb.local tngbench.tngsdk.benchmark.pdriver.vimemu[7793] INFO Collecting experiment results ...
-2018-11-28 20:00:01 mapupb.local tngbench.tngsdk.benchmark.pdriver.vimemu[7793] INFO Finalized 'ExperimentConfiguration(service_throughput_00000)'
+ 19:59:45 executor[7793] INFO Initialized executor with 1 experiments and [1] configs
+ 19:59:45 pdriver.vimemu[7793] INFO Initialized VimEmuDriver with {'host': '172.0.0.120', 'emusrv_port': 4999, 'llcm_port': 5000, 'docker_port': 4998}
+ 19:59:45 executor[7793] INFO Preparing target platforms
+ 19:59:45 executor[7793] INFO Executing experiments
+ 19:59:45 executor[7793] INFO Setting up 'ExperimentConfiguration(service_throughput_00000)'
+ 19:59:45 pdriver.vimemu.emuc[7793] INFO Waiting for emulator LLCM ... 0/60
+ 19:59:47 pdriver.vimemu.emuc[7793] INFO Waiting for emulator LLCM ... 1/60
+ 19:59:49 pdriver.vimemu.emuc[7793] INFO Waiting for emulator LLCM ... 2/60
+ 19:59:49 pdriver.vimemu.emuc[7793] INFO Emulator LLCM ready
+ 19:59:49 pdriver.vimemu.emuc[7793] INFO On-boarding to LLCM: /var/folders/yx/lvxqrl7j7954pkz6mmsh72br0000gn/T/tmp8uyzaiss/gen_pkgs/service_throughput_00000.tgo
+ 19:59:50 pdriver.vimemu.emuc[7793] INFO Instantiating NS: f709c4df-1e5d-4a2b-96f2-b3cc3426b2b6
+ 19:59:53 pdriver.vimemu[7793] INFO Instantiated service: 71ae0af6-8167-4ea3-8d80-28bdfb2d8000
+ 19:59:53 executor[7793] INFO Executing 'ExperimentConfiguration(service_throughput_00000)'
+ 20:00:01 pdriver.vimemu[7793] INFO Collecting experiment results ...
+ 20:00:01 pdriver.vimemu[7793] INFO Finalized 'ExperimentConfiguration(service_throughput_00000)'
 Wait for user input...
 
-2018-11-28 20:00:03 mapupb.local tngbench.tngsdk.benchmark.executor[7793] INFO Teardown 'ExperimentConfiguration(service_throughput_00000)'
-2018-11-28 20:00:06 mapupb.local tngbench.tngsdk.benchmark.executor[7793] INFO Teardown target platforms
-2018-11-28 20:00:06 mapupb.local tngbench.tngsdk.benchmark.helper[7793] INFO Downloading: https://raw.githubusercontent.com/mpeuster/vnf-bench-model/dev/experiments/vnf-br/templates/vnf-bd.yaml
-2018-11-28 20:00:06 mapupb.local tngbench.tngsdk.benchmark[7793] INFO Prepared 1 result processor(s)
-2018-11-28 20:00:06 mapupb.local tngbench.tngsdk.benchmark[7793] INFO Running result processor '<tngsdk.benchmark.resultprocessor.ietfbmwg.IetfBmwgResultProcessor object at 0x104a4bf60>'
-2018-11-28 20:00:06 mapupb.local tngbench.tngsdk.benchmark.resultprocessor.ietfbmwg[7793] INFO IETF BMWG BD dir not specified (--ibbd). Skipping.
+ 20:00:03 executor[7793] INFO Teardown 'ExperimentConfiguration(service_throughput_00000)'
+ 20:00:06 executor[7793] INFO Teardown target platforms
+ 20:00:06 helper[7793] INFO Downloading: https://raw.githubusercontent.com/mpeuster/vnf-bench-model/dev/experiments/vnf-br/templates/vnf-bd.yaml
+ 20:00:06 7793] INFO Prepared 1 result processor(s)
+ 20:00:06 7793] INFO Running result processor '<tngsdk.benchmark.resultprocessor.ietfbmwg.IetfBmwgResultProcessor object at 0x104a4bf60>'
+ 20:00:06 resultprocessor.ietfbmwg[7793] INFO IETF BMWG BD dir not specified (--ibbd). Skipping.
 ```
 
 Finally, a folder with results should be produces in the `tng-sdk-benchmark` folder:
