@@ -1,4 +1,4 @@
-This guide describes how to setup a vim-emu-based execution platform to be used as execution target by tng-sdk-benchmark. The entire setup process in completely automated using [Ansible](https://www.ansible.com/) and assumes to be executed against a fresh Ubuntu 16.04 installation.
+This guide describes how to setup a [vim-emu](https://osm.etsi.org/wikipub/index.php/VIM_emulator)-based execution platform to be used as execution target by tng-sdk-benchmark. The entire setup process in completely automated using [Ansible](https://www.ansible.com/) and assumes to be executed against a fresh Ubuntu 16.04 installation.
 
 ## Overview
 
