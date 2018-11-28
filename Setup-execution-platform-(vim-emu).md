@@ -123,7 +123,15 @@ targets:
 
 ## Usage and Test
 
-Finally you can run a first benchmarking experiment which is shipped as an example together with `tng-sdk-benchmark`. To do so, run the following command on Machine 1:
+Finally you can run a first benchmarking experiment which is shipped as an example together with `tng-sdk-benchmark`. The example looks like this:
+
+```
++-----------+    +-----------------+    +-----------+
+| mp.input  |--->|  Suricata IDS   |--->| mp.output |
++-----------+    +-----------------+    +-----------+
+```
+
+To run it, run the following command on Machine 1:
 
 ```sh
 # on Machine 1 (in tng-sdk-benchmark/) do:
@@ -132,7 +140,80 @@ tng-bench -p examples/peds/ped_suricata_tp_small.yml
 
 The terminal output should look like this:
 ```
-aaaa
+2018-11-28 19:59:44 mapupb.local tngbench.tngsdk.benchmark[7793] INFO 5GTANGO benchmarking/profiling tool initialized
+2018-11-28 19:59:44 mapupb.local tngbench.tngsdk.benchmark[7793] INFO Loaded PED file '/Users/manuel/tango/tng-sdk-benchmark/examples/peds/ped_suricata_tp_small.yml'.
+2018-11-28 19:59:44 mapupb.local tngbench.tngsdk.benchmark.experiment[7793] INFO Populated experiment specification: 'service_throughput' with 1 configurations to be executed.
+2018-11-28 19:59:44 mapupb.local tngbench.tngsdk.benchmark.generator.tango[7793] INFO New 5GTANGO service configuration generator
+2018-11-28 19:59:44 mapupb.local tngbench.tngsdk.benchmark.generator.tango[7793] INFO Generating 1 service experiments using /Users/manuel/tango/tng-sdk-benchmark/examples/peds/../services/ns-1vnf-ids-suricata
+2018-11-28 19:59:45 mapupb.local tngbench.tngsdk.benchmark.generator.tango[7793] INFO Generating 1 projects for Experiment(service_throughput)
+2018-11-28 19:59:45 mapupb.local tngbench.tngsdk.benchmark.generator.tango[7793] INFO Generated project (1/1): service_throughput_00000.tgo
+--------------------------------------------------------------------------------
+5GTANGO tng-bench: Experiment generation report
+--------------------------------------------------------------------------------
+Generated packages for 1 experiments with 1 configurations.
+Total time: 1.6818
+--------------------------------------------------------------------------------
+2018-11-28 19:59:45 mapupb.local tngbench.tngsdk.benchmark.executor[7793] INFO Initialized executor with 1 experiments and [1] configs
+2018-11-28 19:59:45 mapupb.local tngbench.tngsdk.benchmark.pdriver.vimemu[7793] INFO Initialized VimEmuDriver with {'host': '172.0.0.120', 'emusrv_port': 4999, 'llcm_port': 5000, 'docker_port': 4998}
+2018-11-28 19:59:45 mapupb.local tngbench.tngsdk.benchmark.executor[7793] INFO Preparing target platforms
+2018-11-28 19:59:45 mapupb.local tngbench.tngsdk.benchmark.executor[7793] INFO Executing experiments
+2018-11-28 19:59:45 mapupb.local tngbench.tngsdk.benchmark.executor[7793] INFO Setting up 'ExperimentConfiguration(service_throughput_00000)'
+2018-11-28 19:59:45 mapupb.local tngbench.tngsdk.benchmark.pdriver.vimemu.emuc[7793] INFO Waiting for emulator LLCM ... 0/60
+2018-11-28 19:59:47 mapupb.local tngbench.tngsdk.benchmark.pdriver.vimemu.emuc[7793] INFO Waiting for emulator LLCM ... 1/60
+2018-11-28 19:59:49 mapupb.local tngbench.tngsdk.benchmark.pdriver.vimemu.emuc[7793] INFO Waiting for emulator LLCM ... 2/60
+2018-11-28 19:59:49 mapupb.local tngbench.tngsdk.benchmark.pdriver.vimemu.emuc[7793] INFO Emulator LLCM ready
+2018-11-28 19:59:49 mapupb.local tngbench.tngsdk.benchmark.pdriver.vimemu.emuc[7793] INFO On-boarding to LLCM: /var/folders/yx/lvxqrl7j7954pkz6mmsh72br0000gn/T/tmp8uyzaiss/gen_pkgs/service_throughput_00000.tgo
+2018-11-28 19:59:50 mapupb.local tngbench.tngsdk.benchmark.pdriver.vimemu.emuc[7793] INFO Instantiating NS: f709c4df-1e5d-4a2b-96f2-b3cc3426b2b6
+2018-11-28 19:59:53 mapupb.local tngbench.tngsdk.benchmark.pdriver.vimemu[7793] INFO Instantiated service: 71ae0af6-8167-4ea3-8d80-28bdfb2d8000
+2018-11-28 19:59:53 mapupb.local tngbench.tngsdk.benchmark.executor[7793] INFO Executing 'ExperimentConfiguration(service_throughput_00000)'
+2018-11-28 20:00:01 mapupb.local tngbench.tngsdk.benchmark.pdriver.vimemu[7793] INFO Collecting experiment results ...
+2018-11-28 20:00:01 mapupb.local tngbench.tngsdk.benchmark.pdriver.vimemu[7793] INFO Finalized 'ExperimentConfiguration(service_throughput_00000)'
+Wait for user input...
+
+2018-11-28 20:00:03 mapupb.local tngbench.tngsdk.benchmark.executor[7793] INFO Teardown 'ExperimentConfiguration(service_throughput_00000)'
+2018-11-28 20:00:06 mapupb.local tngbench.tngsdk.benchmark.executor[7793] INFO Teardown target platforms
+2018-11-28 20:00:06 mapupb.local tngbench.tngsdk.benchmark.helper[7793] INFO Downloading: https://raw.githubusercontent.com/mpeuster/vnf-bench-model/dev/experiments/vnf-br/templates/vnf-bd.yaml
+2018-11-28 20:00:06 mapupb.local tngbench.tngsdk.benchmark[7793] INFO Prepared 1 result processor(s)
+2018-11-28 20:00:06 mapupb.local tngbench.tngsdk.benchmark[7793] INFO Running result processor '<tngsdk.benchmark.resultprocessor.ietfbmwg.IetfBmwgResultProcessor object at 0x104a4bf60>'
+2018-11-28 20:00:06 mapupb.local tngbench.tngsdk.benchmark.resultprocessor.ietfbmwg[7793] INFO IETF BMWG BD dir not specified (--ibbd). Skipping.
 ```
 
+Finally, a folder with results should be produces in the `tng-sdk-benchmark` folder:
+
+```
+results/
+└── service_throughput_00000
+    ├── cmon.json
+    ├── mn.mp.input
+    │   ├── clogs.log
+    │   └── tngbench_share
+    │       ├── cmd_start.log
+    │       └── cmd_stop.log
+    ├── mn.mp.output
+    │   ├── clogs.log
+    │   └── tngbench_share
+    │       ├── cmd_start.log
+    │       └── cmd_stop.log
+    └── mn.vnf0
+        ├── clogs.log
+        └── tngbench_share
+```
+
+Checking `results/service_throughput_00000/mn.mp.input/tngbench_share/cmd_start.log` shows you the performance measured performance on the input probe:
+
+```
+------------------------------------------------------------
+Client connecting to 20.0.0.254, TCP port 5001
+TCP window size: 85.3 KByte (default)
+------------------------------------------------------------
+[  3] local 20.0.0.1 port 56872 connected with 20.0.0.254 port 5001
+[ ID] Interval       Transfer     Bandwidth
+[  3]  0.0- 3.0 sec  1.28 GBytes  3.65 Gbits/sec
+```
+
+Congratulations, you did your first fully automated profiling experiment using `tng-sdk-benchmark`.
+
+
 ## FAQ
+
+Nothing yet.
