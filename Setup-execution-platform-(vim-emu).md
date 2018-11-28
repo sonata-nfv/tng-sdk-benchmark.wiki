@@ -13,6 +13,7 @@ TODO figure
 * Machine 1:
   * Ansible installed
   * Git installed
+  * tng-sdk-benchmark installed (TODO add link to installation instructions)
 * Machine 2 (installation target):
   * Ubuntu 16:04 LTS (fresh!)
   * SSH access
