@@ -168,8 +168,6 @@ Total time: 1.6818
  19:59:53 executor[7793] INFO Executing 'ExperimentConfiguration(service_throughput_00000)'
  20:00:01 pdriver.vimemu[7793] INFO Collecting experiment results ...
  20:00:01 pdriver.vimemu[7793] INFO Finalized 'ExperimentConfiguration(service_throughput_00000)'
-Wait for user input...
-
  20:00:03 executor[7793] INFO Teardown 'ExperimentConfiguration(service_throughput_00000)'
  20:00:06 executor[7793] INFO Teardown target platforms
  20:00:06 helper[7793] INFO Downloading: https://raw.githubusercontent.com/mpeuster/vnf-bench-model/dev/experiments/vnf-br/templates/vnf-bd.yaml
