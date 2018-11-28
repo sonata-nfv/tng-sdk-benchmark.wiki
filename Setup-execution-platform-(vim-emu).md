@@ -62,6 +62,18 @@ cd tng-sdk-benchmark/node-installers
 vim hosts.yml
 ```
 
+Test your ansible configuration:
+```sh
+ansible vim-emu-nodes -i hosts.yml -m ping
+```
+Should give something like:
+```sh
+testvm | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+```
+
 ### 4. Run Ansible installer
 
 ```sh
