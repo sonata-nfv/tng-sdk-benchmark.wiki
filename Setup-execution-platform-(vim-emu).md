@@ -24,8 +24,59 @@ TODO figure
 
 ## Installation
 
+### 1. Preparations
+Make sure Machine 1 can connect to Machine 2 via SSH. And that `git` and `ansible` are installed on Machine 1.
+
+### 2. Clone `tng-sdk-benchmark`
+
+```sh
+# on Machine 1 do:
+git clone https://github.com/sonata-nfv/tng-sdk-benchmark.git
+```
+
+### 3. Configure Ansible
+
+Check the [Ansible Documentation](https://docs.ansible.com/) to learn how to properly configure target hosts in ansible.
+
+```sh
+# on Machine 1 do:
+cd tng-sdk-benchmark/node-installers
+# add your target (Machine 2) to the hosts.yml
+vim hosts.yml
+```
+
+### 4. Run Ansible installer
+
+```sh
+# on Machine 1 do:
+ansible-playbook --ask-become-pass -i hosts.yml node-vim-emu.yml
+```
+
+The installation might take 30 minutes.
+
+### 5. Verify your installation
+
+To check the installation, use SSH to connect to your target machine on which the platform was installed (Machine 2).
+
+```sh
+# on Machine 2 do:
+sudo screen -r  # (the tng-bench-emusrv server is running in a screen session)
+```
+
+You should see something like:
+
+```sh
+2018-11-28 15:38:39 testvm tngsdk.benchmark.pdriver.vimemu.server[10391] INFO Starting tng-bench-emusrv server ... CTRL+C to exit.
+```
+Done!
+
+
 ## Configuration
 
+TODO How to configure tng-bench to use the target platform.
+
 ## Usage and Test
+
+TODO small usage example
 
 ## FAQ
