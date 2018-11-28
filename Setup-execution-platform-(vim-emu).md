@@ -2,11 +2,27 @@ This guide describes how to setup a [vim-emu](https://osm.etsi.org/wikipub/index
 
 ## Overview
 
-A typical setup looks like this:
+A typical setup consists of two machines (bare metal or VM) and looks like this:
 
-TODO figure
+```
++------------------------+       +----------------------------+
+| +--------------------+ |       | +------------------------+ |
+| |                    | |       | |                        | |
+| |     tng-bench      | |       | |    tng-bench-emusrv    | |
+| |(experiment control)|-+-------+-> (vim-emu w. ctrl. API) | |
+| |                    | |       | |                        | |
+| +--------------------+ |       | +------------------------+ |
+|                        |       |                            |
+|                        |       |     Machine 2: Target      |
+| Machine 1 (tng-bench)  |       |(vim-emu execution platform)|
++------------------------+       +----------------------------+
+```
 
+* Machine 1: This machine runs `tng-sdk-benchmark` and manages and controls the benchmarking experiments executed on Machine 2. To do so it needs a network connection to Machine 2 (SSH and TCP 4998:5002).
 
+* Machine 2: This machine acts as executor for the profiling experiments. In the shown example, vim-emu is used as execution environment. In this case, a vim-emu instance is creates by the tool `tng-bench-emusrv`. This tool offers a REST API to control experiment deployments on top of vim-emu.
+
+**Note:** This installation guide describes the automated remote installation of Machine 2 using a Ansible playbook executed on Machine 1. For installation instructions for Machine 1, please look [here (TODO)](https://github.com/sonata-nfv/tng-sdk-benchmark#installation).
 
 ## Requirements and Assumptions
 
