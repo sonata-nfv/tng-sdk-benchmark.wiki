@@ -42,7 +42,11 @@ A typical setup consists of two machines (bare metal or VM) and looks like this:
 ## Installation
 
 ### 1. Preparations
-Make sure Machine 1 can connect to Machine 2 via SSH. And that `git` and `ansible` are installed on Machine 1.
+Create the user `tngbench` on Machine 2 and allow `sudo` for the new user.
+
+Make sure Machine 1 can connect to Machine 2 via SSH (using user `tngbench`). And that `git` and `ansible` are installed on Machine 1.
+
+
 
 ### 2. Clone `tng-sdk-benchmark`
 
