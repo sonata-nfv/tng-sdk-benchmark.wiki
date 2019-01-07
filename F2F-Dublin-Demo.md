@@ -10,7 +10,11 @@ tng-bench-emusrv
 
 On `rdev2` do:
 ```
-tng-bench -p examples/peds/ped_suricata_tp_small.yml
+source venv_tango_sdk/bin/activate
+
+cd vnf-bench-model/experiments/upb-vnf-bench-01/
+
+tng-bench -p ped_suricata_experiment_small.yml
 
 tree results
 ```
