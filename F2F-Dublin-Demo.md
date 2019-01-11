@@ -4,7 +4,7 @@ A very short demo of tng-bench.
 
 On `tango1` under the user `tngbench` start:
 ```
-tng-bench-emusrv
+sudo tng-bench-emusrv
 ```
 
 
