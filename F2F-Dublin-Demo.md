@@ -23,7 +23,14 @@ cd vnf-bench-model/experiments/upb-vnf-bench-01/
 tng-bench -h
 tng-bench -p ped_suricata_experiment_small.yml
 
+# show some results
 tree results
+
+# llcm stats
+cat results/suricata_performance_00000/llcm_stats.json
+
+# suricate app. specific metrics
+cat results/suricata_performance_00000/mn.vnf0.vdu01/tngbench_share/suricata_stats.log
 ```
 
 Full results:
