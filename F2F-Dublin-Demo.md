@@ -3,7 +3,14 @@ A very short demo of tng-bench.
 ### Workflow
 
 On `tango1` under the user `tngbench` start:
-```
+```sh
+# 1. clear containers
+docker ps
+
+# 2. one terminal:
+sudo watch docker ps
+
+# 3. other terminal:
 sudo tng-bench-emusrv
 ```
 
