@@ -1,5 +1,7 @@
 A very short demo of tng-bench.
 
+**ATTENTION: Ensure that `containernet` and `vim-emu` are those installed under user `tngbench`.**
+
 ### Workflow
 
 On `tango1` under the user `tngbench` start:
