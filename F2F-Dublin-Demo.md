@@ -13,7 +13,7 @@ On `rdev2` do:
 source venv_tango_sdk/bin/activate
 
 cd vnf-bench-model/experiments/upb-vnf-bench-01/
-
+tng-bench -h
 tng-bench -p ped_suricata_experiment_small.yml
 
 tree results
