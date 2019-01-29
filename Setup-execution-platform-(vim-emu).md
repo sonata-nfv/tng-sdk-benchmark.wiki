@@ -44,6 +44,12 @@ A typical setup consists of two machines (bare metal or VM) and looks like this:
 ### 1. Preparations
 Create the user `tngbench` on Machine 2 and allow `sudo` for the new user.
 
+Example:
+```sh
+sudo adduser tngbench
+sudo usermod -aG sudo tngbench
+```
+
 Make sure Machine 1 can connect to Machine 2 via SSH (using user `tngbench`). And that `git` and `ansible` are installed on Machine 1.
 
 
