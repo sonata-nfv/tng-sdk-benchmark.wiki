@@ -10,7 +10,7 @@ Example PEDs can be found [here](https://github.com/sonata-nfv/tng-sdk-benchmark
 
 ### Section `experiment_parameters`:
 
-The `experiment_parameters` section describes which configurations are tested during a benchmarking experiment and is thus very important for the experiment design.
+The `experiment_parameters` section describes which configurations are tested during a benchmarking experiment and is thus very important for the experiment design. Each parameter can either be given as a single value or as a list of different values that should be tested.
 
 #### Example
 A full `experiment_parameters` can look like this:
