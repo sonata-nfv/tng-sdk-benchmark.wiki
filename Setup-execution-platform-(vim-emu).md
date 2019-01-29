@@ -32,6 +32,7 @@ A typical setup consists of two machines (bare metal or VM) and looks like this:
   * tng-sdk-benchmark installed (TODO add link to installation instructions)
 * Machine 2 (installation target):
   * Ubuntu 16:04 LTS (fresh!) (or Ubuntu 18.04 (experimental!!!))
+  * Python
   * SSH access
 
 **NOTE 1:** Do not install on a machine that is already in use for other stuff! The installation does some system reconfigurations, e.g., firewall, that might terribly break Machine 2.
