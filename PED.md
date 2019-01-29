@@ -8,6 +8,16 @@ Example PEDs can be found [here](https://github.com/sonata-nfv/tng-sdk-benchmark
 
 ## Fields
 
+Using vim-emu as execution platform.
+
+| Field | Type | Example(s) | Description
+| --- | --- | --- | --- |
+| cpu_bw | float | `0.2` or `[0.2, 0.4]` | Fraction of available CPU time `0.1` = 10% CPU time |
+| cpu_cores | string | `"2"` or `"0,1"` or `["0", "0,1"]` | Assigned CPU cores (aka `cpuset_cpu`). `"0,1" means core 0 and core 1 are used`|
+| mem_max | int | `1024` or `[128, 256]` | Available memory in MB. If the process uses more, the container swaps|
+| mem_swap_max ||| not implemente yet|
+| io_bw ||| not implemented yet|
+
 ### Section `experiment_parameters`:
 
 The `experiment_parameters` section describes which configurations are tested during a benchmarking experiment and is thus very important for the experiment design.
