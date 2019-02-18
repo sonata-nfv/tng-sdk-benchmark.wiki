@@ -64,7 +64,7 @@ Also see the official [quick guide](https://sonata-nfv.github.io/sdk-installatio
 git clone https://github.com/sonata-nfv/tng-sdk-benchmark.git
 ```
 
-Create a virtualenv to install the SONATA/5GTANGO SDK:
+Create a virtualenv to install the SONATA/5GTANGO SDK tools in:
 ```sh
 # find out the path to your python3
 which python3
@@ -90,7 +90,8 @@ Finally install `tng-sdk-benchmark`
 
 ```sh
 # install tng-sdk-benchmark
-pip3 install git+https://github.com/sonata-nfv/tng-sdk-benchmark
+cd tng-sdk-benchmark/
+python setup.py install
 ```
 
 ### 3. Configure Ansible
