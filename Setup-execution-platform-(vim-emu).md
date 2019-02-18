@@ -55,11 +55,42 @@ Make sure Machine 1 can connect to Machine 2 via SSH (using user `tngbench`). An
 
 
 
-### 2. Clone `tng-sdk-benchmark`
+### 2. Clone and install `tng-sdk-benchmark` tool on Machine 1
+
+Also see the official [quick guide](https://sonata-nfv.github.io/sdk-installation).
 
 ```sh
 # on Machine 1 do:
 git clone https://github.com/sonata-nfv/tng-sdk-benchmark.git
+```
+
+Create a virtualenv to install the SONATA/5GTANGO SDK:
+```sh
+# find out the path to your python3
+which python3
+# create a fresh virtualenv
+virtualenv -p <path_to_python3> venv
+# activate the virtualenv
+source venv/bin/activate
+```
+
+Install all SDK tools:
+```sh
+# install tng-sdk-project
+pip install git+https://github.com/sonata-nfv/tng-sdk-project.git
+
+# install tng-sdk-validator
+pip3 install git+https://github.com/sonata-nfv/tng-sdk-validation.git
+
+# install tng-sdk-package
+pip3 install git+https://github.com/sonata-nfv/tng-sdk-package
+```
+
+Finally install `tng-sdk-benchmark`
+
+```sh
+# install tng-sdk-benchmark
+pip3 install git+https://github.com/sonata-nfv/tng-sdk-benchmark
 ```
 
 ### 3. Configure Ansible
