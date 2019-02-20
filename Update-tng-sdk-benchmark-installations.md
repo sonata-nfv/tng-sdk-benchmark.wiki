@@ -9,15 +9,45 @@ Installation done like described [here](https://github.com/sonata-nfv/tng-sdk-be
 
 Connect to machine 1.
 
+
 ```sh
 # activate virtual environment in which tng-sdk-benchmark was installed
 source venv/bin/activate
+```
+
+```sh
+# update tng-sdk-benchmark:
 # switch to the cloned repository
 cd tng-sdk-benchmark/
 # get latest master
 git pull
 # install update
 python setup.py develop
+cd ..
+```
+
+```sh
+# update tng-sdk-package:
+cd tng-sdk-package/
+git pull
+python setup.py develop
+cd ..
+```
+
+```sh
+# update tng-sdk-validation:
+cd tng-sdk-validation/
+git pull
+python setup.py develop
+cd ..
+```
+
+```sh
+# update tng-sdk-project:
+cd tng-sdk-project/
+git pull
+python setup.py develop
+cd ..
 ```
 
 ### Machine 2 (executor, running vim-emu)
