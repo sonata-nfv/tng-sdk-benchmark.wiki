@@ -22,15 +22,14 @@ A typical setup consists of two machines (bare metal or VM) and looks like this:
 
 * Machine 2: This machine acts as executor for the profiling experiments. In the shown example, vim-emu is used as execution environment. In this case, a vim-emu instance is creates by the tool `tng-bench-emusrv`. This tool offers a REST API to control experiment deployments on top of vim-emu.
 
-**Note:** This installation guide describes the automated remote installation of Machine 2 using a Ansible playbook executed on Machine 1. For installation instructions for Machine 1, please look [here (TODO)](https://github.com/sonata-nfv/tng-sdk-benchmark#installation).
+**Note:** This installation guide describes the automated remote installation of Machine 2 using a Ansible playbook executed on Machine 1.
 
 ## Requirements and Assumptions
 
-* Machine 1:
+* Machine 1 (controller, running tng-sdk-benchmark):
   * Ansible installed
   * Git installed
-  * tng-sdk-benchmark installed (TODO add link to installation instructions)
-* Machine 2 (installation target):
+* Machine 2 (execution platform, running vim-emu):
   * Ubuntu 16:04 LTS (fresh!) (or Ubuntu 18.04 (experimental!!!))
   * Python
   * SSH access
