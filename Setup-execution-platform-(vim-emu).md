@@ -173,7 +173,12 @@ Finally you can run a first benchmarking experiment which is shipped as an examp
 +-----------+    +-----------------+    +-----------+
 ```
 
-To run it, run the following command on Machine 1:
+To run it, run the following command(s) on Machine 1:
+
+First, ensure that a tng-workspace was created on that machine, run:
+```sh
+tng-wks
+```
 
 ```sh
 # on Machine 1 (in tng-sdk-benchmark/) do:
