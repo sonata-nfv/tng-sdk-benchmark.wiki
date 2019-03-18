@@ -182,7 +182,7 @@ tng-wks
 
 ```sh
 # on Machine 1 (in tng-sdk-benchmark/) do:
-tng-bench -p examples/peds/ped_suricata_tp_small.yml
+tng-bench -p examples/peds/ped_suricata_tp_small.yml --skip-validation
 ```
 
 The terminal output should look like this:
