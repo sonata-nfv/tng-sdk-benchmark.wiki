@@ -4,5 +4,27 @@ This page assumes that you have already installed `tng-sdk-benchmark` and an exe
 
 ## Setup
 
+We now extend the setup and use a Prometheus DB (running on Machine 1) instance to automatically collect monitoring data from the execution machine (Machine 2). On Machine 2 we run a [cAdvisor] as well as Prometheus' [NodeExporter] to collect system statistics, like CPU usage etc.
+
+All additional components will be deployed as Docker containers.
+```
++-------------------------+      +----------------------------+
+| +--------------------+  |      | +------------------------+ |
+| |                    |  |      | |                        | |
+| |     tng-bench      |  |      | |    tng-bench-emusrv    | |
+| |(experiment control)|--+------+-> (vim-emu w. ctrl. API) | |
+| |                    |  |      | |                        | |
+| +--------------------+  |      | +------------------------+ |
+|                         |      | +---------------+          |
+|    +-----------------+  |  +---+-+   cAdvisor    |          |
+|    |   Proemtheus    <--+--+   | +---------------+          |
+|    |(time series DB) <--+--+   | +---------------+          |
+|    +-----------------+  |  +---+-+ NodeExporter  |          |
+|                         |      | +---------------+          |
+|                         |      |                            |
+|                         |      |     Machine 2: Target      |
+|  Machine 1 (tng-bench)  |      |(vim-emu execution platform)|
++-------------------------+      +----------------------------+
+```
 
 ## Foo
