@@ -36,6 +36,7 @@ Open additional ports: `sudo ufw allow 9100:9120/tcp`
 Run Node exporter (as Docker container):
 ```
 sudo docker run -d \
+  --restart always \
   --net="host" \
   --pid="host" \
   -v "/:/host:ro,rslave" \
@@ -48,6 +49,7 @@ sudo docker run -d \
 Run cAdvisor (as Docker container):
 ```
 sudo docker run \
+  --restart always \
   --volume=/:/rootfs:ro \
   --volume=/var/run:/var/run:ro \
   --volume=/sys:/sys:ro \
