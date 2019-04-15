@@ -88,7 +88,7 @@ Examples for metric queries/visualisation:
 ```
 rate(node_cpu_seconds_total[1m])
 
-rate(container_cpu_usage_seconds_total{name="mn.vnf0.vdu01"}[1m])
+rate(container_cpu_usage_seconds_total{name="mn.vnf0.vdu01.0"}[1m])
 
 rate(suricata_stats_capture_kernel_packets[1m])
 ```
