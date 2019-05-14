@@ -144,7 +144,7 @@ Done!
 
 ## Configuration
 
-The `tng-sdk-benchmark` tool on Machine 1 now needs to know where it can find our freshly installed execution platform. To achieve this, go to the home folder `cd ~/` and create a [`.tng-bench.conf`](https://github.com/sonata-nfv/tng-sdk-benchmark/blob/master/config.yml) file with the following content:
+The `tng-sdk-benchmark` tool on Machine 1 now needs to know where it can find our freshly installed execution platform. To achieve this, go to the home folder `cd ~/` and create a [`.tng-bench.conf`](https://github.com/sonata-nfv/tng-sdk-benchmark/blob/master/.tng-bench.conf) file with the following content:
 
 ```yaml
 #
