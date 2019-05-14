@@ -76,7 +76,7 @@ source venv/bin/activate
 Install all SDK tools:
 ```sh
 # install tng-sdk-project
-pip install git+https://github.com/sonata-nfv/tng-sdk-project.git
+pip3 install git+https://github.com/sonata-nfv/tng-sdk-project.git
 
 # install tng-sdk-validator
 pip3 install git+https://github.com/sonata-nfv/tng-sdk-validation.git
@@ -144,7 +144,7 @@ Done!
 
 ## Configuration
 
-The `tng-sdk-benchmark` tool on Machine 1 now needs to know where it can find our freshly installed execution platform. To achieve this, go to the `tng-sdk-benchmark` folder and modify the `[config.yml](https://github.com/sonata-nfv/tng-sdk-benchmark/blob/master/config.yml)` as follows:
+The `tng-sdk-benchmark` tool on Machine 1 now needs to know where it can find our freshly installed execution platform. To achieve this, go to the home folder `cd ~/` and create a `[.tng-bench.conf](https://github.com/sonata-nfv/tng-sdk-benchmark/blob/master/config.yml)` file with the following content:
 
 ```yaml
 #
