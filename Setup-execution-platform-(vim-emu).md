@@ -1,9 +1,12 @@
-This guide describes how to setup a [vim-emu](https://osm.etsi.org/wikipub/index.php/VIM_emulator)-based execution platform to be used as execution target by tng-sdk-benchmark. The entire setup process in completely automated using [Ansible](https://www.ansible.com/) and assumes to be executed against a fresh Ubuntu 16.04 installation.
+This guide describes how to install and setup [tng-bench](https://github.com/sonata-nfv/tng-sdk-benchmark) together with a [vim-emu](https://osm.etsi.org/wikipub/index.php/VIM_emulator)-based execution platform. The entire setup process of the execution platform is automated using [Ansible](https://www.ansible.com/) and assumes to be executed against a fresh Ubuntu 16.04 installation.
+
+**Note 1: Please read this guide carefully and follow its instructions point-by-point.**
 
 ## Overview
 
-A typical setup consists of two machines (bare metal or VM) and looks like this:
+You need two machines (bare metal or VM) for the described installation. A single node installation is not supported.
 
+Resulting setup:
 ```
 +------------------------+       +----------------------------+
 | +--------------------+ |       | +------------------------+ |
@@ -22,39 +25,30 @@ A typical setup consists of two machines (bare metal or VM) and looks like this:
 
 * Machine 2: This machine acts as executor for the profiling experiments. In the shown example, vim-emu is used as execution environment. In this case, a vim-emu instance is creates by the tool `tng-bench-emusrv`. This tool offers a REST API to control experiment deployments on top of vim-emu.
 
-**Note:** This installation guide describes the automated remote installation of Machine 2 using a Ansible playbook executed on Machine 1.
+**Note 2:** This installation guide describes the automated remote installation of Machine 2 using a Ansible playbook executed on Machine 1.
 
 ## Requirements and Assumptions
 
 * Machine 1 (controller, running tng-sdk-benchmark):
+  * Ubuntu 16.04 (or 18.04)
   * Ansible installed
   * Git installed
+  * Python 3 installed
+  * SSH configured for password-less login to Machine 2
 * Machine 2 (execution platform, running vim-emu):
-  * Ubuntu 16:04 LTS (fresh!) (or Ubuntu 18.04 (experimental!!!))
-  * Python
-  * SSH access
+  * Ubuntu 16:04 LTS (fresh!) (or Ubuntu 18.04 (experimental!))
+  * Python 2 installed
+  * Password-less SSH access from Machine 1
 
-**NOTE 1:** Do not install on a machine that is already in use for other stuff! The installation does some system reconfigurations, e.g., firewall, that might terribly break Machine 2.
+**Note 3:** Do not try to install Machine 2 on a machine (or VM) that was previously used for other tasks. The installation does some system reconfigurations, e.g., firewall, that will break Machine 2. Use a fresh Ubuntu 16.04 installation.
 
-**NOTE 2:** Only install on machines in a privat network/lab environment. The vim-emu test execution machine will open control ports to the public without any authentication mechanisms, e.g., Docker. It will also run the emulator as `root` user. All this can cause security risks! Only use it if you know what you are doing.
-
+**Note 4:** Only install on machines in a private network/lab environment. Machine 2 will open control ports to the public without any authentication mechanisms, e.g., Docker. It will also run the emulator as `root` user. All this can cause security risks!
 
 ## Installation
 
-### 1. Preparations
-Create the user `tngbench` on Machine 2 and allow `sudo` for the new user.
+### Install Machine 1
 
-Example:
-```sh
-sudo adduser tngbench
-sudo usermod -aG sudo tngbench
-```
-
-Make sure Machine 1 can connect to Machine 2 via SSH (using user `tngbench`). And that `git` and `ansible` are installed on Machine 1.
-
-
-
-### 2. Clone and install `tng-sdk-benchmark` tool on Machine 1
+#### 1. Clone and install `tng-sdk-benchmark` on Machine 1
 
 Also see the official [quick guide](https://sonata-nfv.github.io/sdk-installation).
 
@@ -90,12 +84,34 @@ Finally install `tng-sdk-benchmark`
 ```sh
 # install tng-sdk-benchmark
 cd tng-sdk-benchmark/
-python setup.py install
+python3 setup.py install
 ```
 
-### 3. Configure Ansible
+Test the installation:
 
-Check the [Ansible Documentation](https://docs.ansible.com/) to learn how to properly configure target hosts in ansible.
+```sh
+tng-bench --help
+```
+
+
+### Install Machine 2
+
+### 1. Prepare Machine 2
+Create the user `tngbench` on Machine 2 and allow `sudo` for the new user.
+
+Example:
+```sh
+sudo adduser tngbench
+sudo usermod -aG sudo tngbench
+```
+
+### 2. Configure SSH connection between Machine 1 and Machine 2 
+
+Make sure Machine 1 can connect to Machine 2 via SSH (using user `tngbench`). And that `git` and `ansible` are installed on Machine 1.
+
+### 3. Configure Ansible on Machine 1 to point to Machine 2
+
+Check the [Ansible Documentation](https://docs.ansible.com/) to learn how to properly configure target hosts in Ansible.
 
 ```sh
 # on Machine 1 do:
@@ -108,6 +124,7 @@ Test your ansible configuration:
 ```sh
 ansible vim-emu-nodes -i hosts.yml -m ping
 ```
+
 Should give something like:
 ```sh
 testvm | SUCCESS => {
@@ -116,35 +133,50 @@ testvm | SUCCESS => {
 }
 ```
 
-### 4. Run Ansible installer
+If this does not succeed, you MUST fix your Ansible installation before you can proceed with the rest of this guide.
+
+### 4. Run Ansible installer on Machine 1 to install Machine 2
+
+The following command will run an Ansible playbook that does a remote installation on Machine 2.
 
 ```sh
 # on Machine 1 do:
 ansible-playbook --ask-become-pass -i hosts.yml node-vim-emu.yml
 ```
 
-The installation might take 30 minutes.
+The installation takes ~30 minutes.
 
-### 5. Verify your installation
+### 5. Verify your installation on Machine 2
 
-To check the installation, use SSH to connect to your target machine on which the platform was installed (Machine 2).
+The Ansible script will automatically run the `vim-emu` server (`tng-bench-emusrv`) inside a screen session at the end of the installation.
+To verify that the installation worked and that the server was started, log into Machine 2 (using, e.g., SSH) and run the following:
 
 ```sh
-# on Machine 2 do:
+# on Machine 2 connect to the running screen session:
 sudo screen -r  # (the tng-bench-emusrv server is running in a screen session)
 ```
 
-You should see something like:
-
+If you see something like this, everything worked correctly and Machine 2 is ready to accept run benchmarking experiments (controlled by Machine 1):
 ```sh
 2018-11-28 15:38:39 testvm tngsdk.benchmark.pdriver.vimemu.server[10391] INFO Starting tng-bench-emusrv server ... CTRL+C to exit.
 ```
-Done!
 
+**Note 5:** The `vim-emu` server (`tng-bench-emusrv`) runs inside a screen session. This means it will not be started automatically if Machine 2 is rebooted. In that case you have to start the server manually.
+
+#### Manually start `tng-bench-emusrv`
+
+Manually start `tng-bench-emusrv` inside a screen session on Machine 2:
+
+```sh
+# start (on Machine 2)
+sudo screen -d -m tng-bench-emusrv
+# check output
+sudo screen -r
+```
 
 ## Configuration
 
-The `tng-sdk-benchmark` tool on Machine 1 now needs to know where it can find our freshly installed execution platform. To achieve this, go to the home folder `cd ~/` and create a [`.tng-bench.conf`](https://github.com/sonata-nfv/tng-sdk-benchmark/blob/master/.tng-bench.conf) file with the following content:
+The `tng-sdk-benchmark` controller on Machine 1 now needs to know where it can find our freshly installed execution platform (on Machine 2). To achieve this, go to the home folder `cd ~/` and create a [`.tng-bench.conf`](https://github.com/sonata-nfv/tng-sdk-benchmark/blob/master/.tng-bench.conf) file with the following content:
 
 ```yaml
 #
@@ -175,7 +207,14 @@ Finally you can run a first benchmarking experiment which is shipped as an examp
 
 To run it, run the following command(s) on Machine 1:
 
-First, ensure that a tng-workspace was created on that machine, run:
+**Note 6:** You have to activate the Python virtual environment used for the installation of Machine 1: `source venv/bin/activate`.
+
+Check that tng-bench is correctly installed on Machine 1:
+```sh
+tng-bench -h
+```
+
+Ensure that a tng-workspace was created on that machine, run:
 ```sh
 tng-wks
 ```
