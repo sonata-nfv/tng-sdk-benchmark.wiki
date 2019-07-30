@@ -31,14 +31,18 @@ Resulting setup:
 
 * Machine 1 (controller, running tng-sdk-benchmark):
   * Ubuntu 16.04 (or 18.04)
+      * Update packages (`sudo apt-get upgrade -y`)
   * Ansible installed
   * Git installed
   * Python 3 installed
   * SSH configured for password-less login to Machine 2
+      * [Guide1](https://tecadmin.net/password-less-ssh-login-setup/), [SSH config docu](https://linux.die.net/man/5/ssh_config)
 * Machine 2 (execution platform, running vim-emu):
   * Ubuntu 16:04 LTS (fresh!) (or Ubuntu 18.04 (experimental!))
+      * Update packages (`sudo apt-get upgrade -y`)
   * Python 2 installed
   * Password-less SSH access from Machine 1
+      * [Guide1](https://tecadmin.net/password-less-ssh-login-setup/), [SSH config docu](https://linux.die.net/man/5/ssh_config)
 
 **Note 3:** Do not try to install Machine 2 on a machine (or VM) that was previously used for other tasks. The installation does some system reconfigurations, e.g., firewall, that will break Machine 2. Use a fresh Ubuntu 16.04 installation.
 
