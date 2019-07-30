@@ -4,7 +4,7 @@
 
 This repository contains the `tng-sdk-benchmark` component that is part of the European H2020 project [5GTANGO](http://www.5gtango.eu) NFV SDK. This component is responsible to automatically execute performance benchmarks of NFV network services and functions.
 
-This wiki contains documentation and examples to install and run `tng-sdk-benchmark`.
+This wiki contains documentation and examples to install and run `tng-sdk-benchmark`. To get started, please follow the [Installation Guide](https://github.com/sonata-nfv/tng-sdk-benchmark/wiki/Setup-execution-platform-(vim-emu)).
 
 ## Content
 
