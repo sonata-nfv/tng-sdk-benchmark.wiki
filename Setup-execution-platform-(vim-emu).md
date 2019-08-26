@@ -71,18 +71,6 @@ virtualenv -p <path_to_python3> venv
 source venv/bin/activate
 ```
 
-Install all SDK tools:
-```sh
-# install tng-sdk-project
-pip3 install git+https://github.com/sonata-nfv/tng-sdk-project.git
-
-# install tng-sdk-validator
-pip3 install git+https://github.com/sonata-nfv/tng-sdk-validation.git
-
-# install tng-sdk-package
-pip3 install git+https://github.com/sonata-nfv/tng-sdk-package
-```
-
 Finally install `tng-sdk-benchmark`
 
 ```sh
