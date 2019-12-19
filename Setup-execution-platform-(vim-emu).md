@@ -71,6 +71,12 @@ virtualenv -p <path_to_python3> venv
 source venv/bin/activate
 ```
 
+Install other 5GTANGO tools
+```sh
+pip3 install tngsdk.project
+pip3 install tngsdk.package
+```
+
 Finally install `tng-sdk-benchmark`
 
 ```sh
